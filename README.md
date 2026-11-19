@@ -71,4 +71,5 @@ claude -p "/skill-doctor" > docs/reports/<날짜>-harness-tidy/skill-usage.txt #
 - modes.md — inventory · triage · add · skill · agent · prompt · claude-md · rules · style · memory 모드 절차
 - placement.md — 규칙을 둘 곳 (hook · CLAUDE.md · rule · style · skill · agent · MCP), 로드 판정, 중복 처리
 - handoff.md — 공식 기능(skill-creator · /doctor · /doctor prompt-audit · /skill-doctor · 선택 claude-md-improver)으로 넘기는 절차
+- why.md — harness-tidy 자체 규칙(HT-07 · 09 · 15 · 17 · description)을 공식 /doctor prompt-audit 처방에 맞춘 근거: 공식 원문 · 실측 · 1.5.0 처리 (templates/why.md 는 정리하는 스킬에 쓰는 서식)
 - templates/ — summary(화면 요약) · mapping(매핑표) · review(검토 문서) · 규칙 포맷 · skill · agent · CLAUDE.md · 종료 리포트 · 구조 · why.md · evals.json(judge) · trigger-eval.json(트리거·위임) · hook · glossary(용어집) · cold-read(콜드 리드)
