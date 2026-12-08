@@ -1,6 +1,6 @@
 # why.md — harness-tidy 규칙의 근거
 
-공식 `/doctor prompt-audit` 처방과 방향이 달랐던 harness-tidy 규칙의 근거를 적는다 (CONTRIBUTING.md HTD-04). 1.5.0 에서 바꾼 규칙 다섯 개만 다룬다.
+공식 `/doctor prompt-audit` 처방과 방향이 달랐던 harness-tidy 규칙의 근거를 적는다 (CONTRIBUTING.md HTD-04). 1.5.0 에서 바꾼 규칙 네 개(HT-07 · 09 · 15 · 17)와 다음 버전으로 미룬 description 을 다룬다.
 
 - 공식 원문: Claude Code 2.1.326 에 들어 있는 prompt-audit 지침에서 짧게 인용하고, 항목 이름은 지침 표기를 따른다
 - harness-tidy 근거: 개인 하네스 한 곳에 prompt-audit 을 한 번 돌린 결과(지적 138건)를 코드로 집계한 건수다. 지적의 「패턴」 칸에 그 패턴 이름이 있으면 센다. 하네스 한 곳 · 1회 실측이라 다른 하네스에서도 같은 비율이 나온다는 근거는 아니다
@@ -28,4 +28,4 @@
 ## description
 - 공식 원문: Group 2 「Trigger-case enumeration: description lists of near-synonymous example queries, growing one phrase per missed trigger」 → 「Name generalized categories of intent」 (비슷한 예시 문구를 늘어놓지 말고 요청의 의도 범주를 쓴다)
 - harness-tidy 근거: 같은 실측에서 harness-tidy 1.2.0 description(요청 문구 14개)이 Trigger-case enumeration 으로 지적됐다(1건). 1.4.0 은 triage 문구 3개를 더해 17개였고, modes.md skill 모드도 「요청 표현 3개 이상」을 가르쳤다
-- 1.5.0 처리: description 은 하는 일 + 요청의 의도 범주(예시 두세 개) + 이웃 스킬 경계로 쓴다. 바꾼 문구는 trigger eval 로 호출률이 1.4.0 보다 떨어지지 않는 것을 확인한 뒤에 넣는다
+- 1.5.0 처리: 바꾸지 않았다. 다음 버전에서 description 을 하는 일 + 요청의 의도 범주(예시 두세 개) + 이웃 스킬 경계로 바꾸고, 바꾼 문구는 trigger eval 로 호출률이 1.4.0 보다 떨어지지 않는 것을 확인한 뒤에 넣는다. modes.md skill 모드의 「요청 표현 3개 이상」도 그때 함께 바꾼다

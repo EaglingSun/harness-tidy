@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 1.5.0
+- HT-09: 줄 수 상한을 참고 기준으로 바꿨다. 넘으면 검토 문서에 참고로 적고, 줄 수만으로 빼거나 줄이지 않는다. inventory.py flag 「줄 초과(n>m)」 → 「줄 수 참고(n>m)」. 기준 값(skill·agent·prompt 40 · CLAUDE.md 50 · rule 30)과 exit 코드는 그대로다. templates/review.md · summary.md 의 「상한」 → 「참고」, placement.md 의 CLAUDE.md 50줄 · handoff.md 회귀 점검 문구도 같이 바꿨다
+- HT-17: 「단계마다 20줄 이내」를 빼고 「templates/summary.md 형식의 요약」으로 바꿨다. summary.md 의 결정 필요 「10건」 표시 형식은 그대로다
+- HT-15: 예외 추가 — 서로 어긋나지 않고 작동하는 중복은 빼자고 하지 않고 결정 칸에 `유지?` 로 묻는다. 빼거나 묶는 처리는 `/doctor prompt-audit` Group 2 가 어긋남을 짚었거나 사용자가 묶기로 정했을 때만 한다. placement.md 「중복을 발견했을 때」 · modes.md triage 2 · agent 3 · 4 · templates/summary.md triage 예시
+- HT-07: 날짜 · 회차 · 건수 같은 경위는 이유와 나눠 why.md#{ID} 출처 칸으로 옮긴다. templates/rule-format.md 한 줄 · templates/why.md 출처 칸. triage 에서 날짜가 경위 꼬리표일 뿐인 규칙은 일회성이 아니라 기준으로 본다
+- 정리 모드 공통: prompt-audit 지적과 어긋날 때 둘 다 적어 묻는 harness-tidy 기준 목록에서 「줄 수 상한」을 뺐다 (HT-09 가 참고 기준이 됐다)
+- placement.md 로드 판정 표: 「Skill 폴더 안 CLAUDE.md · .claude/CLAUDE.md — 그 Skill 파일을 읽을 때 로드」 1행 (프로젝트 전용 설치에서 실측)
+- why.md 신설: 위 네 규칙과 description 이 공식 처방과 방향이 달랐던 근거(공식 원문 · 실측 · 1.5.0 처리). SKILL.md Refs · README 파일 목록에 추가
+- description 과 modes.md skill 모드의 「요청 표현 3개 이상」은 그대로다. 의도 범주로 바꾼 문구가 호출률을 떨어뜨리지 않는지 trigger eval 로 확인한 뒤 다음 버전에서 바꾼다
+- 공식 대응: 있음 — `/doctor prompt-audit` keep list 2 · 7 · 8, 1f, History narratives 처방 방향에 맞췄고 판정 기능은 새로 만들지 않았다
+- README 맨 위에 「0. harness-tidy 란」 절(쓰는 때 · 정리 흐름 · 하는 일 · 넘기는 일 · 이 버전에서 바뀐 것)을 추가했다. tests/test_readme.py 가 「설명 기준 버전」 = VERSION · 사용 표 모드 = modes.md · 「규칙 HT-01~NN」 = SKILL.md 를 확인한다
+- 시험: tests/test_inventory_flags.py 추가(「줄 수 참고」 flag). 스크립트 변경은 flag 문자열 하나다
+- 저장소 개발 원칙 CONTRIBUTING.md(HTD-01~07) 추가 — Skill 동작과는 무관하다
+
 ## 1.4.0
 - inventory: `/skill-doctor` 사용 데이터(사용 횟수 · 마지막 사용 · 컨텍스트 비용)를 skill-usage.txt 로 저장해 Top 3 근거로 쓴다. 로드됐지만 안 쓴 skill 은 정리 대상이 아니라 「끄기 후보」로 따로 적는다. 실행할 수 없으면 「사용 데이터 없음」. Windows Git Bash 는 `MSYS_NO_PATHCONV=1` 이 있어야 `/skill-doctor` 가 경로로 바뀌지 않는다(실행 확인)
 - 정리 모드 공통: 사용자가 `/doctor prompt-audit {대상}` 을 돌렸으면 지적을 1단계 검토 문서 [확인필요]로 받는다. harness-tidy 기준과 어긋나면 둘 다 적어 묻는다. HT-12 에 「공식 점검 결과는 다시 만들지 않고 1단계 입력으로 받는다」 한 구절
