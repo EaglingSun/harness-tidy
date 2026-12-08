@@ -1,8 +1,20 @@
-# harness-tidy 설치 (판: VERSION 파일 참고)
+# harness-tidy — Claude Code 하네스 정리 Skill
+
+## 0. harness-tidy 란
+하네스(harness — CLAUDE.md · rules · skills · agents · output styles · auto memory 같은 지시 파일)의 규칙을 ID 붙은 한 줄로 나누고 둘 곳을 정하는 Skill.
+
+| 구분 | 내용 |
+|---|---|
+| 쓰는 때 | 규칙이 줄글로 쌓여 정리가 필요할 때 · 규칙이 많아 어디부터 볼지 모를 때 · 새 규칙을 둘 곳을 정할 때 |
+| 정리 흐름 | 1단계 검토 문서(대상 파일은 안 고침) → 사용자 결정 → 2단계 정리본(원본은 .bak) → 3단계 공식 기능에 넘김. inventory · triage · add 는 4절 |
+| harness-tidy 가 하는 일 | 규칙 ID · 한 줄 형식 · 둘 곳 판정 · 끊긴 참조 · 이름 충돌 · 용어 검사 · 결정 기록(검토 문서 · 매핑표 · Eval 케이스 초안) |
+| 공식 기능에 넘기는 일 | 모순 · 오래된 지시 → `/doctor prompt-audit` · 안 쓰는 skill → `/skill-doctor` · Eval(평가) 실행 → skill-creator (설치는 2절) |
+| 1.5.0 에서 바뀐 것 | 줄 수나 중복만으로 규칙을 빼자고 하지 않는다(공식 `/doctor prompt-audit` 기준에 맞춤). 전체는 CHANGELOG.md |
+
+- 설명 기준 버전: 1.5.0
 
 ## 1. 받기
-- 이 저장소를 Skill 자리에 받는다: `git clone --branch v1.2.0 https://github.com/EaglingSun/harness-tidy.git {자리}`
-  - 아래 triage(`--rules` · `--triage-check`) · 용어 lint(`--terms`)는 다음 태그부터 들어간다. 태그 v1.2.0 에는 없다
+- 이 저장소를 Skill 자리에 받는다: `git clone --branch v1.5.0 https://github.com/EaglingSun/harness-tidy.git {자리}`
 - 개인 공통 (모든 프로젝트): `~/.claude/skills/harness-tidy/`
   - Windows: `%USERPROFILE%\.claude\skills\harness-tidy\`
 - 프로젝트 전용: `{프로젝트}/.claude/skills/harness-tidy/`
@@ -71,4 +83,5 @@ claude -p "/skill-doctor" > docs/reports/<날짜>-harness-tidy/skill-usage.txt #
 - modes.md — inventory · triage · add · skill · agent · prompt · claude-md · rules · style · memory 모드 절차
 - placement.md — 규칙을 둘 곳 (hook · CLAUDE.md · rule · style · skill · agent · MCP), 로드 판정, 중복 처리
 - handoff.md — 공식 기능(skill-creator · /doctor · /doctor prompt-audit · /skill-doctor · 선택 claude-md-improver)으로 넘기는 절차
+- why.md — harness-tidy 자체 규칙(HT-07 · 09 · 15 · 17 · description)이 공식 /doctor prompt-audit 처방과 방향이 달랐던 근거: 공식 원문 · 실측 · 1.5.0 처리(description 은 다음 버전) (templates/why.md 는 정리하는 스킬에 쓰는 서식)
 - templates/ — summary(화면 요약) · mapping(매핑표) · review(검토 문서) · 규칙 포맷 · skill · agent · CLAUDE.md · 종료 리포트 · 구조 · why.md · evals.json(judge) · trigger-eval.json(트리거·위임) · hook · glossary(용어집) · cold-read(콜드 리드)
